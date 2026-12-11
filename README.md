@@ -5,6 +5,25 @@ Everything runs in the browser: the catalogue is mock data, and the trolley, wis
 orders, account and preferences are saved in `localStorage`. There is no backend, database
 or real payment processing.
 
+![Fennel homepage](docs/screenshots/home.jpg)
+
+## Screenshots
+
+| Shopping an aisle | Product page |
+|---|---|
+| ![Fruit and vegetables aisle with filters](docs/screenshots/catalogue.jpg) | ![Product page for Hass avocados](docs/screenshots/product.jpg) |
+| **Trolley** | **Checkout** |
+| ![Trolley with order summary](docs/screenshots/trolley.jpg) | ![Three-step checkout](docs/screenshots/checkout.jpg) |
+| **Order confirmation and tracking** | **Account and Fennel Rewards** |
+| ![Order confirmation with live tracking](docs/screenshots/confirmation.jpg) | ![Account overview with rewards card](docs/screenshots/account.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" alt="Homepage on a phone" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-product.jpg" alt="Product page on a phone" width="260">
+</p>
+<p align="center"><em>Responsive down to 360px phones</em></p>
+
 ## Features
 
 - **Browse:** homepage with seasonal picks and specials, 14 aisles, 78 products
