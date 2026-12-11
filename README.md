@@ -58,7 +58,8 @@ src/
 `npm run build` produces a static site in `dist/` that any static host can serve.
 Because the app uses real URLs such as `/product/p001`, configure the host to serve
 `index.html` for unknown paths (the "SPA fallback" or "rewrite" setting), so that
-opening a deep link or refreshing a page works.
+opening a deep link or refreshing a page works. For Apache or LiteSpeed hosting (cPanel,
+Namecheap) this is already handled by `public/.htaccess`, which is copied into `dist/`.
 
 ## Credits
 

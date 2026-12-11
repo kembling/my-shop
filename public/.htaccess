@@ -1,0 +1,22 @@
+# Fennel is a single-page app: React Router handles URLs like
+# /product/p001 in the browser. Serve index.html for any path that isn't
+# a real file, so deep links and page refreshes work.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Built JS/CSS files have a content hash in their names, so browsers can
+# keep them for a year; index.html is always re-checked so updates show.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
