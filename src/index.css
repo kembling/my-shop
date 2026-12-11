@@ -1,0 +1,216 @@
+/* ==========================================================================
+   FENNEL — Design System
+   Tailwind v4 is configured in CSS: every token declared in @theme becomes
+   a utility class automatically (e.g. --color-forest-900 -> bg-forest-900).
+   ========================================================================== */
+
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+@theme static {
+  /* ---- Typography ---------------------------------------------------- */
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Brand colours ------------------------------------------------- */
+  /* Deep forest green: primary brand, headers, dark surfaces */
+  --color-forest-50: #eef5f0;
+  --color-forest-100: #d5e7da;
+  --color-forest-200: #abcfb6;
+  --color-forest-300: #78b08b;
+  --color-forest-400: #4b8d64;
+  --color-forest-500: #2f6f4a;
+  --color-forest-600: #22583a;
+  --color-forest-700: #1a462f;
+  --color-forest-800: #143826;
+  --color-forest-900: #0f2a1d;
+  --color-forest-950: #081a11;
+
+  /* Fresh lime: accents, CTAs on dark, highlights */
+  --color-lime-50: #f7fde8;
+  --color-lime-100: #ecfbc6;
+  --color-lime-200: #dcf693;
+  --color-lime-300: #c8ee58;
+  --color-lime-400: #b5e42e;
+  --color-lime-500: #98c916;
+  --color-lime-600: #76a00d;
+
+  /* Warm cream: page backgrounds, soft surfaces */
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fbf7ee;
+  --color-cream-200: #f5eedd;
+  --color-cream-300: #ebe0c4;
+  --color-cream-400: #dccba0;
+
+  /* Soft neutral grey: text and borders (slightly green-tinted) */
+  --color-ink-50: #f6f7f6;
+  --color-ink-100: #eceeec;
+  --color-ink-200: #dadfdb;
+  --color-ink-300: #bcc4be;
+  --color-ink-400: #8f9a92;
+  --color-ink-500: #6b766e;
+  --color-ink-600: #535d56;
+  --color-ink-700: #414944;
+  --color-ink-800: #2b312d;
+  --color-ink-900: #1a1e1b;
+
+  /* Functional accents */
+  --color-tomato-500: #e5533d; /* discounts, sale badges */
+  --color-tomato-50: #fdeeeb;
+  --color-honey-400: #f4b740; /* ratings, limited-time */
+  --color-honey-50: #fef6e4;
+
+  /* ---- Radius, shadow, motion --------------------------------------- */
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(15 42 29 / 0.04), 0 8px 24px -8px rgb(15 42 29 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(15 42 29 / 0.05), 0 24px 48px -16px rgb(15 42 29 / 0.22);
+  --shadow-glow: 0 10px 30px -10px rgb(181 228 46 / 0.65);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+/* ---- Base layer ------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-100 font-sans text-ink-800 antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-forest-900;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-lime-300 text-forest-900;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-500;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ---- Reusable component classes -------------------------------------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-forest-500 uppercase;
+  }
+  .display-xl {
+    @apply font-display text-5xl leading-[0.95] font-medium sm:text-6xl lg:text-7xl xl:text-8xl;
+  }
+  .display-lg {
+    @apply font-display text-4xl leading-[1.02] font-medium sm:text-5xl lg:text-6xl;
+  }
+  .display-md {
+    @apply font-display text-3xl leading-tight font-medium sm:text-4xl;
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] bg-white shadow-soft;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-ink-100) 25%, var(--color-ink-50) 50%, var(--color-ink-100) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+  .input {
+    @apply h-12 w-full rounded-2xl border border-ink-200 bg-white px-4 text-sm text-ink-900 transition placeholder:text-ink-400 focus:border-forest-500 focus:ring-4 focus:ring-forest-500/10 focus:outline-none;
+  }
+}
+
+/* ---- Utilities ------------------------------------------------------- */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Dual-handle price slider ---------------------------------------
+   Two native range inputs are stacked on one track. The inputs ignore the
+   pointer; only their thumbs accept it, so each handle can be dragged. */
+.range-dual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.range-dual::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-white, #fff);
+  border: 2px solid var(--color-forest-900);
+  box-shadow: 0 2px 8px rgb(15 42 29 / 0.2);
+  cursor: grab;
+  transition: transform 0.15s;
+}
+.range-dual::-webkit-slider-thumb:active { transform: scale(1.15); cursor: grabbing; }
+.range-dual::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-forest-900);
+  box-shadow: 0 2px 8px rgb(15 42 29 / 0.2);
+  cursor: grab;
+}
+.range-dual:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--color-lime-400); outline-offset: 2px; }
+
+/* ---- Print (order receipts) ----------------------------------------- */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
